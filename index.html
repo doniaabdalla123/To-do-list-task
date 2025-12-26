@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            body{
+                background-image: url('./services.jpg');
+                background-size: cover ;
+                background-blend-mode: overlay;
+                background-color: rgba(0,0,0,.5);
+                display: flex;
+                height: 100vh;
+                justify-content: center;
+                align-items: center;
+
+            }
+            .main{
+                background: #fff;
+                width: 70%;
+                padding: 50px;
+                border-radius: 20px;
+                text-align: center;
+            }
+            input[type="text"]
+            {
+                width: 50%;
+                padding: 10px;
+                border-radius: 10px;
+               font-size: 20px;
+
+            }
+            button{
+                background-color: #4caf50;
+                border-radius: 10px;
+                color: #fff;
+                padding: 10px;
+                width: 10rem;
+                font-size: 20px;
+                border: none;
+                cursor: pointer;
+            }
+            button:hover{
+                background-color: #3e8e41;
+            }
+            ul{
+                list-style: none;
+                font-size: 22px;
+
+            }
+            li{
+                padding: 15px;
+                border-radius: 10px;
+                margin: 35px 0px ;
+                color: #fff;
+
+            }
+    </style>
+</head>
+<body>
+    
+   <div class="main">
+    <h1 id="header">My Favorite List</h1>
+    <input id="taskInput" type="text" placeholder="Add an item" >
+
+    <input type="color" id="taskColor">
+    <button onclick="addItem()">Add Item</button>
+
+    <ul id="list">
+
+    </ul>
+   </div>
+    <script>
+   function addItem(){
+    let element = document.querySelector("#taskInput");
+    let colorElement = document.querySelector("#taskColor");
+
+    let taskList = document.querySelector("#list");
+     taskList.innerHTML += `
+    <li style="background: linear-gradient(white, ${colorElement.value});">
+      ${element.value}
+    </li>
+  `;
+}
+      </script>
+</body>
+</html>
